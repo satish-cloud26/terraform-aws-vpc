@@ -1,9 +1,9 @@
-locals {
-  resource_name = "${var.project_name}-${var.environment}"
-  az_names  = slice (data.aws_availability_zones.available.names,0,2)
-  default_vpc_id = data.aws_vpc.default.id
-  default_vpc_cidr = data.aws_vpc.default.cidr_block #adding
-  }
+locals{
+    resource_name = "${var.project_name}-${var.environment}"
+    az_names = slice(data.aws_availability_zones.available.names, 0, 2)
+    default_vpc_id = data.aws_vpc.default.id
+    default_vpc_cidr = data.aws_vpc.default.cidr_block
+}
 /*
 
 1. resource_name – Generates a dynamic project name.
